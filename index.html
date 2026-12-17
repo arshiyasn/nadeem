@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>A Birthday Surprise</title>
+<meta name="description" content="A little birthday world, made from far away." />
+<meta name="theme-color" content="#fff7f9" />
+
+<!-- Fonts: Fraunces (display serif), Caveat (handwritten), Manrope (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+<!-- ambient decoration layers (purely decorative, never interactive) -->
+<div class="ambient" aria-hidden="true">
+  <div class="ambient__glow ambient__glow--one"></div>
+  <div class="ambient__glow ambient__glow--two"></div>
+  <div class="ambient__glow ambient__glow--three"></div>
+  <div class="ambient__floaters" id="floaters"></div>
+</div>
+<canvas id="confetti" class="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- ============================= LOADING ============================= -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader__heart" aria-hidden="true"></div>
+  <p class="loader__text">Getting your surprise ready…</p>
+</div>
+
+<!-- ============================= SPLASH ============================== -->
+<div class="splash" id="splash">
+  <div class="splash__card">
+    <div class="splash__art" aria-hidden="true">
+      <div class="splash__ring"></div>
+      <div class="splash__cake">
+        <span class="splash__flame"></span>
+      </div>
+    </div>
+    <p class="eyebrow" data-cfg="splashEyebrow">Hey, birthday boy💕❤️</p>
+    <h1 class="splash__title">
+      <span class="script" data-cfg="splashTitle">Something is waiting for you</span>
+    </h1>
+    <p class="splash__sub" data-cfg="splashSubtitle">I made you a little something.</p>
+    <button class="btn btn--primary btn--lg" id="openSurprise" type="button">
+      <span>Open your surprise</span>
+    </button>
+    <p class="splash__hint">Best with sound on 🎧</p>
+  </div>
+</div>
+
+<!-- ============================ PROGRESS ============================= -->
+<div class="progress" id="progress" hidden>
+  <div class="progress__track">
+    <div class="progress__line"></div>
+    <div class="progress__fill" id="progressFill"></div>
+    <div class="progress__plane" id="progressPlane" aria-hidden="true">✈️</div>
+    <span class="progress__dot progress__dot--start" aria-hidden="true"></span>
+    <span class="progress__dot progress__dot--end" aria-hidden="true"></span>
+  </div>
+  <p class="progress__label" id="progressLabel" aria-live="polite">Chapter 1 of 10</p>
+</div>
+
+<main id="journey" class="journey" hidden>
+
+  <!-- ========================= 1. INTRODUCTION ======================= -->;
+  <section class="chapter" id="ch-intro" data-chapter="1" aria-labelledby="introTitle">
+    <div class="wrap wrap--narrow center">
+      <p class="eyebrow reveal">Today is the day</p>
+      <h2 class="h-display reveal" id="introTitle">Happiest Birthday <span class="name" data-cfg="Name">Nadeemuu❤️🎉</span> 🎂</h2>
+      <p class="lead reveal" data-cfg="introLine1">Even though your near to me but i can't meet you,I wanted today to still have a little piece of me in it.</p>
+      <p class="script script--lg reveal" data-cfg="introLine2">So I built you this.</p>
+      <button class="btn btn--continue reveal" data-continue type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ========================= 2. LONG DISTANCE ====================== -->
+  <section class="chapter" id="ch-distance" data-chapter="2" aria-labelledby="distanceTitle">
+    <div class="wrap center">
+      <h2 class="h-display reveal" id="distanceTitle">Distance means so little…</h2>
+      <p class="script script--lg reveal">when someone means so much. 💗</p>
+
+      <div class="route reveal" aria-hidden="true">
+        <div class="route__point route__point--a">
+          <span class="route__pin"></span>
+          <span class="route__label" data-cfg="yourCity">Me</span>
+        </div>
+        <svg class="route__map" viewBox="0 0 600 160" preserveAspectRatio="none" role="presentation">
+          <path id="routePath" class="route__path" d="M20,120 C160,10 440,10 580,120" fill="none" />
+          <path class="route__path route__path--draw" d="M20,120 C160,10 440,10 580,120" fill="none" />
+        </svg>
+        <div class="route__plane" id="routePlane">✈️</div>
+        <div class="route__point route__point--b">
+          <span class="route__pin"></span>
+          <span class="route__label" data-cfg="City">You</span>
+        </div>
+      </div>
+      <p class="route__km reveal" data-cfg="distanceNote">A whole lot of kilometres, zero difference.</p>
+
+      <p class="body-copy reveal" data-cfg="distanceParagraph"></p>
+      <button class="btn btn--continue reveal" data-continue type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ========================= 3. THE LETTER ========================= -->
+  <section class="chapter" id="ch-letter" data-chapter="3" aria-labelledby="letterTitle">
+    <div class="wrap wrap--narrow">
+      <h2 class="h-display center reveal" id="letterTitle">💌 A letter for you</h2>
+      <article class="letter reveal">
+        <div class="letter__paper">
+          <p class="letter__salutation script">Dear <span data-cfg="bestFriendName">Nadeemu❤️😘</span>,</p>
+          <div class="letter__body" data-cfg="birthdayLetter"></div>
+          <p class="letter__sign">
+            Always your Gurl🥰❤️,<br />
+            <span class="script script--lg" data-cfg="yourName">jan❤️</span>
+          </p>
+        </div>
+      </article>
+      <div class="center">
+        <button class="btn btn--continue reveal" data-continue type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= 4. PHOTOS ============================= -->
+  <section class="chapter" id="ch-memories" data-chapter="4" aria-labelledby="memoriesTitle">
+    <div class="wrap">
+      <h2 class="h-display center reveal" id="memoriesTitle">Our little collection of memories 📸</h2>
+      <p class="lead center reveal" data-cfg="memoriesNote">Tap any photo to see it properly.</p>
+      <div class="gallery" id="gallery"></div>
+      <div class="center">
+        <button class="btn btn--continue reveal" data-continue type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= 6. BALLOONS =========================== -->
+  <section class="chapter" id="ch-balloons" data-chapter="5" aria-labelledby="balloonTitle">
+    <div class="wrap center">
+      <h2 class="h-display reveal" id="balloonTitle">Pop the balloons 🎈</h2>
+      <p class="lead reveal">There's something hidden behind them.</p>
+      <p class="counter" id="balloonCounter" aria-live="polite">0 of 8 popped</p>
+      <div class="balloon-stage" id="balloonStage"></div>
+      <div class="stage-result" id="balloonResult" hidden>
+        <p class="script script--lg">You did it! 🎉</p>
+        <button class="btn btn--continue" data-continue type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= 7. CAKE =============================== -->
+  <section class="chapter" id="ch-cake" data-chapter="6" aria-labelledby="cakeTitle">
+    <div class="wrap wrap--narrow center">
+      <h2 class="h-display reveal" id="cakeTitle">Make a wish 🎂</h2>
+      <p class="lead reveal" data-cfg="cakePrompt">Make a wish for another year of ridiculous memories…</p>
+
+      <div class="cake reveal" id="cake" aria-hidden="true">
+        <div class="cake__candles" id="candles"></div>
+        <div class="cake__tier cake__tier--top"></div>
+        <div class="cake__tier cake__tier--mid"></div>
+        <div class="cake__plate"></div>
+      </div>
+
+      <button class="btn btn--primary" id="blowCandles" type="button">Blow the candles</button>
+      <p class="wish-message" id="wishMessage" data-cfg="cakeMessage" aria-live="polite" hidden></p>
+      <button class="btn btn--continue" data-continue type="button" hidden id="cakeContinue">Continue</button>
+    </div>
+  </section>
+
+  <!-- ========================= 8. GIFTS ============================== -->
+  <section class="chapter" id="ch-gifts" data-chapter="7" aria-labelledby="giftsTitle">
+    <div class="wrap center">
+      <h2 class="h-display reveal" id="giftsTitle">One more surprise 🎁</h2>
+      <p class="lead reveal">Open them one at a time. No peeking ahead.</p>
+      <div class="gifts" id="gifts"></div>
+      <button class="btn btn--continue" data-continue type="button" hidden id="giftsContinue">Continue</button>
+    </div>
+  </section>
+
+  <!-- ========================= 9. TIMELINE =========================== -->
+  <section class="chapter" id="ch-timeline" data-chapter="8" aria-labelledby="timelineTitle">
+    <div class="wrap wrap--narrow">
+      <h2 class="h-display center reveal" id="timelineTitle">How we got here</h2>
+      <ol class="timeline" id="timeline"></ol>
+      <div class="center">
+        <button class="btn btn--continue reveal" data-continue type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= 10. FINALE ============================ -->
+  <section class="chapter chapter--night" id="ch-finale" data-chapter="9" aria-labelledby="finaleTitle">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="wrap wrap--narrow center finale">
+      <h2 class="sr-only" id="finaleTitle">Before you go</h2>
+      <p class="finale__line" data-finale="0">Before you go…</p>
+      <p class="finale__line" data-finale="1" data-cfg="finaleLine1">No matter how many miles are between us…</p>
+      <p class="finale__line script script--xl" data-finale="2" data-cfg="finaleLine2">you're still one of my favourite people in this world. ❤️</p>
+      <p class="finale__line h-display" data-finale="3">Happiest Birthday💗🎉, <span class="name" data-cfg="bestFriendName">nadeemuuu❤️🥰🎊</span>! 🎂</p>
+      <button class="btn btn--primary btn--night" id="lastSurprise" type="button" hidden>One last surprise 💌</button>
+    </div>
+  </section>
+
+  <!-- ========================= 11. FINAL MESSAGE ===================== -->
+  <section class="chapter chapter--night" id="ch-final-message" data-chapter="10" aria-labelledby="finalMsgTitle">
+    <div class="wrap wrap--narrow">
+      <h2 class="sr-only" id="finalMsgTitle">A final message</h2>
+      <article class="final-card">
+        <div class="final-card__body" data-cfg="finalMessage"></div>
+        <p class="final-card__sign script script--lg">— <span data-cfg="yourName">yours jan❤️🥰💕</span></p>
+      </article>
+      <div class="center">
+        <button class="btn btn--ghost btn--night" id="replay" type="button">Watch it again</button>
+      </div>
+      <p class="footer-note center">Made from far away, with a lot of love.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ MUSIC ============================== -->
+<button class="music" id="musicBtn" type="button" hidden aria-pressed="false" aria-label="Play background music">
+  <span class="music__icon" aria-hidden="true">🎵</span>
+  <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<!-- ============================ LIGHTBOX =========================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close photo">✕</button>
+  <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
